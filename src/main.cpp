@@ -7,6 +7,7 @@ int main() {
   // Docker에서는 컨테이너 밖에서 접속해야 하므로 0.0.0.0이 필요하다.
   const char* host = "127.0.0.1";
   const int port = 8080;
+  int unused = 1;
 
   httplib::Server server;
   setup_routes(server);
