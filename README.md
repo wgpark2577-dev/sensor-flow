@@ -1,7 +1,7 @@
 # sensor-flow
 
 C++17/CMake로 만드는 가짜 온습도 센서 HTTP 서버입니다.
-지금은 서버 상태를 알려 주는 `GET /health`만 있습니다.
+`GET /health`는 서버 상태를, `GET /metrics`는 1초마다 바뀌는 온도와 습도를 알려 줍니다.
 
 ## 준비 (Ubuntu / WSL2)
 
@@ -22,9 +22,11 @@ make run
 
 ```bash
 curl -i http://127.0.0.1:8080/health
+curl http://127.0.0.1:8080/metrics
+curl http://127.0.0.1:8080/metrics
 ```
 
-`200 OK`와 `{"status":"ok"}`가 나오면 정상입니다.
+`/health`는 `200 OK`와 `{"status":"ok"}`, `/metrics`는 온도와 습도가 나오면 정상입니다.
 
 ## 테스트
 
