@@ -36,3 +36,9 @@ target_compile_options(health_test PRIVATE -Wall -Wextra)
 
 include(GoogleTest)
 gtest_discover_tests(health_test)
+
+option(SENSOR_WERROR "Treat warnings in our code as errors" OFF)
+if(SENSOR_WERROR)
+  set_target_properties(sensor_server sensor-flow health_test
+    PROPERTIES COMPILE_WARNING_AS_ERROR ON)
+endif()
