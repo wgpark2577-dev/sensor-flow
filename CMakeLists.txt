@@ -13,7 +13,7 @@ FetchContent_Declare(httplib
   SYSTEM)
 FetchContent_MakeAvailable(httplib)
 
-add_library(sensor_server src/server.cpp)
+add_library(sensor_server src/server.cpp src/sensor.cpp)
 target_include_directories(sensor_server PUBLIC src)
 target_link_libraries(sensor_server PUBLIC httplib::httplib)
 target_compile_options(sensor_server PRIVATE -Wall -Wextra)
@@ -30,7 +30,7 @@ FetchContent_Declare(googletest
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(health_test tests/health_test.cpp)
+add_executable(health_test tests/health_test.cpp tests/sensor_test.cpp)
 target_link_libraries(health_test PRIVATE sensor_server GTest::gtest_main)
 target_compile_options(health_test PRIVATE -Wall -Wextra)
 
