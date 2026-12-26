@@ -21,3 +21,18 @@ target_compile_options(sensor_server PRIVATE -Wall -Wextra)
 add_executable(sensor-flow src/main.cpp)
 target_link_libraries(sensor-flow PRIVATE sensor_server)
 target_compile_options(sensor-flow PRIVATE -Wall -Wextra)
+
+FetchContent_Declare(googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG v1.18.0
+  GIT_SHALLOW TRUE
+  SYSTEM)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+add_executable(health_test tests/health_test.cpp)
+target_link_libraries(health_test PRIVATE sensor_server GTest::gtest_main)
+target_compile_options(health_test PRIVATE -Wall -Wextra)
+
+include(GoogleTest)
+gtest_discover_tests(health_test)
