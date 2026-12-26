@@ -7,7 +7,8 @@
 TEST(HealthTest, ReturnsOk) {
   // 준비: 비어 있는 포트에 서버를 띄운다.
   httplib::Server server;
-  setup_routes(server);
+  LatestReading latest(Reading{24.0, 50.0});
+  setup_routes(server, latest);
   const int port = server.bind_to_any_port("127.0.0.1");
   ASSERT_GT(port, 0);
   std::thread server_thread([&server] { server.listen_after_bind(); });

@@ -2,4 +2,6 @@
 
 #include <httplib.h>
 
-void setup_routes(httplib::Server& server);
+#include "latest_reading.h"
+
+void setup_routes(httplib::Server& server, const LatestReading& latest);
