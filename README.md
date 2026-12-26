@@ -14,9 +14,8 @@ sudo apt install -y build-essential cmake git curl
 ## 빌드와 실행
 
 ```bash
-cmake -S . -B build
-cmake --build build
-./build/sensor-flow
+make
+make run
 ```
 
 다른 터미널에서 확인합니다. 서버는 Ctrl+C로 끕니다.
@@ -30,5 +29,5 @@ curl -i http://127.0.0.1:8080/health
 ## 테스트
 
 ```bash
-ctest --test-dir build --output-on-failure
+make test
 ```
