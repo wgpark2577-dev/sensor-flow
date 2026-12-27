@@ -18,3 +18,4 @@ Reading FakeSensor::next() {
   }
   return reading;
 }
+double broken_average(int sum, int count) { return sum / count; }
