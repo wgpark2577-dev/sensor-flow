@@ -33,3 +33,19 @@ curl http://127.0.0.1:8080/metrics
 ```bash
 make test
 ```
+
+## 설정
+
+환경변수로 바꿀 수 있습니다. 잘못된 값이면 `WARN`을 출력하고 기본값을 씁니다.
+
+| 환경변수 | 뜻 | 기본값 | 허용 범위 |
+|---|---|---|---|
+| `SENSOR_PORT` | 포트 | 8080 | 1~65535 |
+| `SENSOR_INTERVAL_SECONDS` | 측정 주기(초) | 1 | 1~3600 |
+| `SENSOR_TEMP_WARNING` | 경고 기준 온도(섭씨) | 35 | -40~125 |
+
+```bash
+SENSOR_PORT=9090 SENSOR_TEMP_WARNING=30 ./build/sensor-flow
+```
+
+온도가 기준을 넘으면 `WARN temperature=43.1 limit=35` 같은 로그가 나옵니다.
