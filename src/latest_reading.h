@@ -10,12 +10,12 @@ class LatestReading {
   explicit LatestReading(Reading reading) : reading_(reading) {}
 
   void set(Reading reading) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::scoped_lock lock(mutex_);
     reading_ = reading;
   }
 
   Reading get() const {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::scoped_lock lock(mutex_);
     return reading_;
   }
 

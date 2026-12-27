@@ -24,7 +24,7 @@ T read_number(const char* name, T fallback, T min, T max) {
   }
 
   std::cerr << "WARN invalid " << name << "=" << text
-            << ", using default " << fallback << std::endl;
+            << ", using default " << fallback << '\n';
   return fallback;
 }
 

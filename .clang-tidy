@@ -1,0 +1,11 @@
+# easily-swappable-parameters: 같은 타입 인자가 나란히 있으면 경고해서 제외
+# use-trailing-return-type: 함수 표기 취향에 관한 규칙이라 제외
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  modernize-*,
+  -bugprone-easily-swappable-parameters,
+  -modernize-use-trailing-return-type
+WarningsAsErrors: '*'
+HeaderFilterRegex: 'sensor-flow/(src|tests)/'
