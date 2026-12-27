@@ -4,38 +4,55 @@
 #include <random>
 #include <thread>
 
+#include "config.h"
 #include "server.h"
+
+namespace {
+
+void warn_if_hot(const Reading& reading, double limit) {
+  if (reading.temperature > limit) {
+    std::cerr << "WARN temperature=" << reading.temperature
+              << " limit=" << limit << std::endl;
+  }
+}
+
+}  // namespace
 
 int main() {
   // 지금은 내 컴퓨터에서만 접속한다.
   // Docker에서는 컨테이너 밖에서 접속해야 하므로 0.0.0.0이 필요하다.
   const char* host = "127.0.0.1";
-  const int port = 8080;
+  const Config config = load_config();
 
   FakeSensor sensor(std::random_device{}());
-  LatestReading latest(sensor.next());
-
-  // 1초마다 새 값을 만들어 보관함에 넣는다.
-  std::atomic<bool> running{true};
-  std::thread sampler([&] {
-    while (running) {
-      std::this_thread::sleep_for(std::chrono::seconds(1));
-      latest.set(sensor.next());
-    }
-  });
+  const Reading first = sensor.next();
+  warn_if_hot(first, config.temperature_warning);
+  LatestReading latest(first);
 
   httplib::Server server;
   setup_routes(server, latest);
 
-  std::cout << "http://" << host << ":" << port << std::endl;
-  const bool ok = server.listen(host, port);
+  // 포트를 먼저 확보한다. 실패하면 측정을 시작하지 않고 바로 끝낸다.
+  if (!server.bind_to_port(host, config.port)) {
+    std::cerr << "failed to listen on port " << config.port << std::endl;
+    return 1;
+  }
+
+  // 정해진 주기마다 새 값을 만들어 보관함에 넣는다.
+  std::atomic<bool> running{true};
+  std::thread sampler([&] {
+    while (running) {
+      std::this_thread::sleep_for(std::chrono::seconds(config.interval_seconds));
+      const Reading reading = sensor.next();
+      warn_if_hot(reading, config.temperature_warning);
+      latest.set(reading);
+    }
+  });
+
+  std::cout << "http://" << host << ":" << config.port << std::endl;
+  const bool ok = server.listen_after_bind();
 
   running = false;
   sampler.join();
-
-  if (!ok) {
-    std::cerr << "failed to listen on port " << port << std::endl;
-    return 1;
-  }
-  return 0;
+  return ok ? 0 : 1;
 }
