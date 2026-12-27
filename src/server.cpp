@@ -4,7 +4,7 @@
 
 void setup_routes(httplib::Server& server, const LatestReading& latest) {
   server.Get("/health", [](const httplib::Request&, httplib::Response& res) {
-    res.set_content("{\"status\":\"ok\"}", "application/json");
+    res.set_content(R"({"status":"ok"})", "application/json");
   });
   server.Get("/metrics",
              [&latest](const httplib::Request&, httplib::Response& res) {

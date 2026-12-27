@@ -12,7 +12,7 @@ namespace {
 void warn_if_hot(const Reading& reading, double limit) {
   if (reading.temperature > limit) {
     std::cerr << "WARN temperature=" << reading.temperature
-              << " limit=" << limit << std::endl;
+              << " limit=" << limit << '\n';
   }
 }
 
@@ -34,7 +34,7 @@ int main() {
 
   // 포트를 먼저 확보한다. 실패하면 측정을 시작하지 않고 바로 끝낸다.
   if (!server.bind_to_port(host, config.port)) {
-    std::cerr << "failed to listen on port " << config.port << std::endl;
+    std::cerr << "failed to listen on port " << config.port << '\n';
     return 1;
   }
 
@@ -49,7 +49,8 @@ int main() {
     }
   });
 
-  std::cout << "http://" << host << ":" << config.port << std::endl;
+  // 출력을 파일로 보낼 때도 주소가 바로 보이도록 flush한다.
+  std::cout << "http://" << host << ":" << config.port << '\n' << std::flush;
   const bool ok = server.listen_after_bind();
 
   running = false;

@@ -1,5 +1,7 @@
 # sensor-flow
 
+[![CI](https://github.com/wgpark2577-dev/sensor-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/wgpark2577-dev/sensor-flow/actions/workflows/ci.yml)
+
 C++17/CMake로 만드는 가짜 온습도 센서 HTTP 서버입니다.
 `GET /health`는 서버 상태를, `GET /metrics`는 1초마다 바뀌는 온도와 습도를 알려 줍니다.
 
@@ -49,3 +51,12 @@ SENSOR_PORT=9090 SENSOR_TEMP_WARNING=30 ./build/sensor-flow
 ```
 
 온도가 기준을 넘으면 `WARN temperature=43.1 limit=35` 같은 로그가 나옵니다.
+
+## 정적분석
+
+```bash
+sudo apt install -y cppcheck clang-tidy
+make lint
+```
+
+PR마다 자동으로 검사하며, 문제가 나오면 실패합니다. 검사 규칙은 `.clang-tidy`에 있습니다.
